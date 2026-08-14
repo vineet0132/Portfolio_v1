@@ -13,8 +13,8 @@ const Contact = () => {
     email: "",
     message: "",
   });
-
   const [loading, setLoading] = useState(false);
+  const [located, setLocated] = useState(false);
 
   const handleChange = (e) => {
     const { target } = e;
@@ -99,23 +99,61 @@ const Contact = () => {
             {loading ? "Opening your email app..." : "Send"}
           </button>
 
-          <p className='text-secondary text-[14px]'>
-            Or email me directly at{" "}
+          <div className='flex flex-col gap-2 text-secondary text-[14px]'>
             <a
               href={`mailto:${profile.email}`}
-              className='text-white underline decoration-maroon underline-offset-4'
+              className='hover:text-white transition-colors'
             >
-              {profile.email}
+              ✉️ {profile.email}
             </a>
-          </p>
+            <a
+              href={profile.phoneHref}
+              className='hover:text-white transition-colors'
+            >
+              📞 {profile.phone}
+            </a>
+            <p>📍 {profile.location}</p>
+          </div>
         </form>
       </motion.div>
 
       <motion.div
         variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
+        className='xl:flex-1 xl:h-auto md:h-[550px] h-[400px] flex flex-col'
       >
-        <EarthCanvas />
+        <div className='flex-1 relative'>
+          <EarthCanvas located={located} />
+        </div>
+
+        <div className='flex flex-col items-center gap-3 mt-2'>
+          {!located ? (
+            <button
+              onClick={() => setLocated(true)}
+              className='bg-maroon py-3 px-8 rounded-xl text-white font-bold hover:bg-[#57292c] transition-colors'
+            >
+              📍 Locate Me
+            </button>
+          ) : (
+            <div className='flex flex-col items-center gap-2'>
+              <div className='bg-black-100 border border-gold/40 rounded-xl px-5 py-3 text-center'>
+                <p className='text-white font-bold text-[16px]'>
+                  📍 Noida, Uttar Pradesh, India
+                </p>
+                <p className='text-secondary text-[13px] mt-1'>
+                  That's where I'm based — let's connect!
+                </p>
+              </div>
+              <a
+                href={profile.mapsUrl}
+                target='_blank'
+                rel='noreferrer'
+                className='text-[13px] text-[#c9a53a] underline underline-offset-4 hover:text-white transition-colors'
+              >
+                Open in Google Maps →
+              </a>
+            </div>
+          )}
+        </div>
       </motion.div>
     </div>
   );

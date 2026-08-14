@@ -15,20 +15,19 @@ import html from "./tech/html.png";
 import javascript from "./tech/javascript.png";
 import mongodb from "./tech/mongodb.png";
 import nodejs from "./tech/nodejs.png";
+import python from "./tech/python.png";
 import reactjs from "./tech/reactjs.png";
 import redux from "./tech/redux.png";
 import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
-import threejs from "./tech/threejs.svg";
 
-import studio from "./company/studio.svg";
-import indie from "./company/indie.svg";
-import startup from "./company/startup.svg";
+import hcl from "./company/hcl.svg";
+import osmosys from "./company/osmosys.svg";
+import infosys from "./company/infosys.svg";
 
-import p1 from "./p1.svg";
-import p2 from "./p2.svg";
-import p3 from "./p3.svg";
-import p4 from "./p4.svg";
+import cast from "./cast.jpg";
+import fitness from "./fitness.jpg";
+import dp900 from "./certs/dp900.jpg";
 
 import a1 from "./a1.svg";
 import a2 from "./a2.svg";
@@ -51,18 +50,17 @@ export {
   javascript,
   mongodb,
   nodejs,
+  python,
   reactjs,
   redux,
   tailwind,
   typescript,
-  threejs,
-  studio,
-  indie,
-  startup,
-  p1,
-  p2,
-  p3,
-  p4,
+  hcl,
+  osmosys,
+  infosys,
+  cast,
+  fitness,
+  dp900,
   a1,
   a2,
   a3,
