@@ -1,6 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import Tilt from "react-tilt";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
@@ -11,12 +10,7 @@ import { fadeIn, textVariant } from "../utils/motion";
 const CertificationCard = ({ index, name, slug, shortName, tagline, image, issuer, theme, status }) => (
   <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
     <Link to={`/certifications/${slug}`}>
-      <Tilt
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
+      <div
         className='bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full cursor-pointer'
       >
         <div className='relative w-full h-[230px]'>
@@ -57,7 +51,7 @@ const CertificationCard = ({ index, name, slug, shortName, tagline, image, issue
             View details →
           </p>
         </div>
-      </Tilt>
+      </div>
     </Link>
   </motion.div>
 );

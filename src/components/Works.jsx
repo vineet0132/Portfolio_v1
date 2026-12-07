@@ -1,6 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import Tilt from "react-tilt";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
@@ -23,12 +22,7 @@ const ProjectCard = ({
   return (
     <motion.div variants={fadeIn("up", "spring", index * 0.5, 0.75)}>
       <Link to={`/projects/${slug}`}>
-        <Tilt
-          options={{
-            max: 45,
-            scale: 1,
-            speed: 450,
-          }}
+        <div
           className='bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full cursor-pointer'
         >
           <div className='relative w-full h-[230px]'>
@@ -85,7 +79,7 @@ const ProjectCard = ({
           <p className='mt-3 text-[13px] font-medium text-white/60'>
             View project details →
           </p>
-        </Tilt>
+        </div>
       </Link>
     </motion.div>
   );
